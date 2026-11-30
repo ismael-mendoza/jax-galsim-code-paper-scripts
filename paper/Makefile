@@ -13,7 +13,7 @@ REPO := $(abspath $(HERE)/..)
 SRC := $(REPO)/src
 OUTPUT := $(REPO)/output
 
-FIG_DIR ?= $(HOME)/Sync/manuscripts/jax-galsim-paper/figures
+FIG_DIR ?= $(HOME)/Sync/writeups/jax-galsim-paper/figures
 TAB_DIR ?= $(abspath $(FIG_DIR)/../tables)
 CATSIM ?= $(OUTPUT)/OneDegSq.fits
 CACHE_DIR ?= $(OUTPUT)/cache

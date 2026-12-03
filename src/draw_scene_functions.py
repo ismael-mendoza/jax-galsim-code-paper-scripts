@@ -168,9 +168,7 @@ def get_one_full_sample(
     all_props = {**galaxy_props, "x": x, "y": y}
 
     assert n_sources <= max_n_gals, (
-        "Number of sources in sample {} exceeds maximum number of sources {}.".format(
-            n_sources, max_n_gals
-        )
+        f"Number of sources in sample {n_sources} exceeds maximum number of sources {max_n_gals}."
     )
     assert all_props["x"].shape == (n_sources,)
     assert all_props["flux_b"].shape == (n_sources,)

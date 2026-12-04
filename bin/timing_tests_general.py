@@ -3,7 +3,7 @@
 import os
 from genericpath import exists
 
-os.environ["JAX_ENABLE_X64"] = "True"
+os.environ.setdefault("JAX_ENABLE_X64", "True")
 os.environ["_TYPER_STANDARD_TRACEBACK"] = "1"
 import json
 import time

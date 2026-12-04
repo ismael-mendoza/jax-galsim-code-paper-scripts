@@ -3,7 +3,7 @@ import warnings
 
 import galsim.errors
 
-os.environ["JAX_ENABLE_X64"] = "True"
+os.environ.setdefault("JAX_ENABLE_X64", "True")
 
 
 import math

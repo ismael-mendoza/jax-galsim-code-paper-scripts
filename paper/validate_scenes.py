@@ -22,7 +22,7 @@ Usage (from the repository root, CPU is enough):
 import os
 
 # before importing jax; the scene itself (random positions) depends on it
-os.environ["JAX_ENABLE_X64"] = "True"
+os.environ.setdefault("JAX_ENABLE_X64", "True")
 
 import sys
 from functools import partial

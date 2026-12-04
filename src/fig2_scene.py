@@ -12,7 +12,7 @@ here is fixed instead of varying per scene).
 
 import os
 
-os.environ["JAX_ENABLE_X64"] = "True"
+os.environ.setdefault("JAX_ENABLE_X64", "True")
 
 from functools import partial
 from pathlib import Path

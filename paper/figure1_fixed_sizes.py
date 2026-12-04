@@ -51,9 +51,8 @@ FLUX = 1e5
 PSF_FWHM = 0.8  # arcsec
 PSF_BETA = 2.5
 
-# canvas the stamps are pasted into, and the central region shown in the figure
-CANVAS = 192
-CROP = 100  # must be larger than the largest stamp (STAMP_LARGE)
+# canvas the stamps are pasted into (common grid for the residuals); shown in full
+CANVAS = 100  # must be larger than the largest stamp (STAMP_LARGE)
 
 # smaller / larger than GalSim's default choice
 STAMP_SMALL_FACTOR = 0.5  # times the default stamp size
@@ -112,14 +111,9 @@ def draw(stamp_size=None, gsparams=None):
     return out, im.array.shape[0], sizes[0]
 
 
-def crop(x):
-    lo = (CANVAS - CROP) // 2
-    return x[lo : lo + CROP, lo : lo + CROP]
-
-
 def main(out: Path = typer.Option(..., help="Output PNG path.")):
     set_style()
-    assert CROP > STAMP_LARGE
+    assert CANVAS > STAMP_LARGE
 
     ref, gs_stamp, gs_fft = draw()
     peak = ref.max()
@@ -141,7 +135,7 @@ def main(out: Path = typer.Option(..., help="Output PNG path.")):
     for name, kwargs in cases.items():
         arr, nstamp, nfft = draw(**kwargs)
         r = arr - ref
-        res_rel[name] = crop(r) / peak
+        res_rel[name] = r / peak
         sizes[name] = (nstamp, nfft)
         print(
             f"{name:15s} stamp={nstamp:4d} fft={nfft:4d}  "
@@ -158,12 +152,12 @@ def main(out: Path = typer.Option(..., help="Output PNG path.")):
     res_norm = SymLogNorm(linthresh=RES_LINTHRESH, vmin=-vmax, vmax=vmax)
 
     # pixel edges relative to the galaxy center (which sits on a pixel corner, at 0)
-    half = CROP / 2
+    half = CANVAS / 2
     extent = (-half, half, -half, half)
 
     fig, axes = plt.subplots(1, 5, figsize=(TEXT_WIDTH, 1.75), constrained_layout=True)
     im0 = axes[0].imshow(
-        crop(ref) / peak,
+        ref / peak,
         origin="lower",
         extent=extent,
         cmap=IMAGE_CMAP,

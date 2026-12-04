@@ -3,6 +3,7 @@
 #   make -C paper            # all figures and tables
 #   make -C paper figure1    # one figure
 #   make -C paper table1     # versions in Table 1 (the table itself is by hand)
+#   make -C paper table3     # size bins of the timing runs
 #   make -C paper FIG_DIR=/some/other/folder
 #
 # Figures are only remade when their script (or a script they use) changes;
@@ -32,10 +33,11 @@ FIGA2 := $(FIG_DIR)/figureA2_cpu_gpu.png
 FIGA3 := $(FIG_DIR)/figureA3_metacal_steps.png
 TAB1_VERSIONS := $(TAB_DIR)/table1_versions.txt
 TAB2 := $(TAB_DIR)/table2_timing.txt
+TAB3 := $(TAB_DIR)/table3_bins.txt
 
-.PHONY: all figure1 figure2 figure3 figureA1 figureA2 figureA3 table1 table2 clean FORCE
+.PHONY: all figure1 figure2 figure3 figureA1 figureA2 figureA3 table1 table2 table3 clean FORCE
 
-all: figure1 figure2 figure3 figureA1 figureA2 figureA3 table1 table2
+all: figure1 figure2 figure3 figureA1 figureA2 figureA3 table1 table2 table3
 
 figure1: $(FIG1)
 figure2: $(FIG2)
@@ -45,6 +47,7 @@ figureA2: $(FIGA2)
 figureA3: $(FIGA3)
 table1: $(TAB1_VERSIONS)
 table2: $(TAB2)
+table3: $(TAB3)
 
 # Always rerun: the versions change without any file here changing.
 $(TAB1_VERSIONS): FORCE
@@ -71,7 +74,10 @@ $(FIGA3): $(HERE)/figureA3_metacal_steps.py $(SRC)/metacal_common.py $(HERE)/pap
 $(TAB2): $(HERE)/table2_timing.py $(wildcard $(TIMING_RESULTS)/*/time_array_results.npz)
 	cd $(HERE) && $(PYTHON) table2_timing.py --results-dir $(TIMING_RESULTS) --out $@
 
+$(TAB3): $(HERE)/table3_bins.py $(TIMING_RESULTS)/bin_hash.json $(CACHE_DIR)/good_sizes-moffat-fwhm1-beta2.5-imag27-hlr0.npz
+	cd $(HERE) && $(PYTHON) table3_bins.py --results-dir $(TIMING_RESULTS) --cache-file $(CACHE_DIR)/good_sizes-moffat-fwhm1-beta2.5-imag27-hlr0.npz --out $@
+
 clean:
-	rm -f $(FIG1) $(FIG2) $(FIG3) $(FIGA1) $(FIGA2) $(FIGA3) $(TAB1_VERSIONS) $(TAB2)
+	rm -f $(FIG1) $(FIG2) $(FIG3) $(FIGA1) $(FIGA2) $(FIGA3) $(TAB1_VERSIONS) $(TAB2) $(TAB3)
 
 FORCE:

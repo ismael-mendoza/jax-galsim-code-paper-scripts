@@ -129,12 +129,12 @@ def main(out: Path = typer.Option(..., help="Output PNG path.")):
     print(f"getGoodImageSize: {make_obj().getGoodImageSize(PIXEL_SCALE)}")
 
     cases = {
-        "stamp smaller": dict(stamp_size=int(gs_stamp * STAMP_SMALL_FACTOR)),
-        "stamp larger": dict(stamp_size=STAMP_LARGE),
-        "FFT smaller": dict(gsparams=galsim.GSParams(minimum_fft_size=FFT_SMALL_MIN)),
-        "FFT larger": dict(
-            gsparams=galsim.GSParams(minimum_fft_size=int(gs_fft * FFT_LARGE_FACTOR))
-        ),
+        "stamp smaller": {"stamp_size": int(gs_stamp * STAMP_SMALL_FACTOR)},
+        "stamp larger": {"stamp_size": STAMP_LARGE},
+        "FFT smaller": {"gsparams": galsim.GSParams(minimum_fft_size=FFT_SMALL_MIN)},
+        "FFT larger": {
+            "gsparams": galsim.GSParams(minimum_fft_size=int(gs_fft * FFT_LARGE_FACTOR))
+        },
     }
 
     res_rel, sizes = {}, {}
